@@ -69,6 +69,10 @@ const ALL_MOVES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
 // Phase 2 keeps the UD slice intact: U and D any power, the rest half turns.
 const P2_MOVES = [0, 1, 2, 9, 10, 11, 4, 7, 13, 16];
 const NODE_CAP = 3000000;
+const ROTATED_AXIS_NODE_CAP = 1200000;
+function nodeBudgetForAxis(axis) {
+  return axis === 0 ? NODE_CAP : ROTATED_AXIS_NODE_CAP;
+}
 
 function permRank(p, n) {
   let r = 0;
@@ -680,7 +684,7 @@ function solveAll(text) {
     if (bestLen <= 18) break;
     const rot = ROTATIONS[axis];
     const s2 = rot ? rotateString(text, rot) : text;
-    const moves = solveCube(parseCube(s2), Math.min(22, bestLen), axis === 0 ? NODE_CAP : 1200000, true);
+    const moves = solveCube(parseCube(s2), Math.min(22, bestLen), nodeBudgetForAxis(axis), true);
     if (!moves) continue;
     const mapped = rot ? moves.map((m) => rot.faceBack[(m / 3) | 0] * 3 + (m % 3)) : moves;
     const simp = simplify(mapped);
